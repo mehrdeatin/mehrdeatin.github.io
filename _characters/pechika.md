@@ -1,14 +1,14 @@
 ---
 title: "ペチカ"
-slug: pechika
+slug: "pechka"
 works: [nemophila-reversi]
 faction: ["天使対策課"]
-portrait: /assets/images/characters/pechika.jpg
-summary: "ルーンと同期の犬科獣人。怯えやすい一方、仲間を気にかける世話焼きな一面を持つ。"
+portrait: "/assets/images/characters/originals/pechka.png"
+summary: "ルーンの同期でイヌ科の雑種の獣人。自分の顔のかわいさに絶対的な自信がある"
 cv: "しぃざぁ 様"
 age: "16歳"
 height: "173cm"
-birthday: "04.01"
+birthday: "04/01"
 related_characters: [rune, solicia, grel]
 related_terms: [tenshitaisakuka]
 ---
