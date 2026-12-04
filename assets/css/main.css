@@ -387,3 +387,15 @@ body[data-work] .credit { color: var(--gray-on-black); }
 }
 .term-entry .definition th { font-family: var(--font-display); font-size: 11px; letter-spacing: .12em; color: var(--gray); font-weight: 500; }
 .term-entry .definition td:first-child { white-space: nowrap; color: var(--gray); width: 6.5em; }
+
+/* ---------- 6. 作品ページ(ダークテーマ)内のキャラクターカード ---------- */
+/* 作品ページは body[data-work] で背景が黒・文字が白になる。
+   カードが白背景のままだと名前(h3)が白地に白文字で消えるため、カード側も暗色にする。 */
+/* 区切り線はgapの背景ではなくカードの枠線で引く(空きマスが明るく塗られるのを防ぐ) */
+body[data-work] .char-grid { background: transparent; border: 0; gap: 0; border-top: 1px solid var(--line-on-black); border-left: 1px solid var(--line-on-black); }
+body[data-work] .char-card { border-right: 1px solid var(--line-on-black); border-bottom: 1px solid var(--line-on-black); }
+body[data-work] .char-card { background: #1a1a1a; color: var(--white); transition: background .2s ease; }
+body[data-work] .char-card:hover { background: #222; }
+body[data-work] .char-card .portrait { background: linear-gradient(150deg, #2a2a28, #1d1d1b); }
+body[data-work] .char-card h3 { color: var(--white); }
+body[data-work] .char-card .faction { color: var(--accent); }
