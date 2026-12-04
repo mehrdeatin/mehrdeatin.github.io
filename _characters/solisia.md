@@ -4,7 +4,7 @@ slug: solisia
 name_en: "Solisia"
 works: [nemophila-reversi]
 faction: ["天使対策課"]
-portrait: "/assets/images/characters/originals/solisia.jpg"
+portrait: "/assets/images/characters/solisia.jpg"
 summary: "後編の主人公、ヤギのような生物の獣人。304小隊の副隊長だが、過去の出来事からPTSDを患っている。"
 cv: "meb!s_"
 age: "18歳"

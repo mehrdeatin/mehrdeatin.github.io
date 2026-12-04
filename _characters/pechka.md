@@ -3,7 +3,7 @@ title: "ペチカ"
 slug: "pechka"
 works: [nemophila-reversi]
 faction: ["天使対策課"]
-portrait: "/assets/images/characters/originals/pechka.png"
+portrait: "/assets/images/characters/pechka.png"
 summary: "ルーンの同期でイヌ科の雑種の獣人。自分の顔のかわいさに絶対的な自信がある"
 cv: "しぃざぁ 様"
 age: "16歳"

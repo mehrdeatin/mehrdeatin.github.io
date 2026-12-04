@@ -1,4 +1,4 @@
-title: "メイドアイティシュの群像"
+title: "メイドアイティッシュの群像"
 title_en: "mehrdeatin no gunzou"
 description: "ダークファンタジー × 群像劇 × 架空神話 ― 世界観アーカイブ"
 
@@ -6,17 +6,17 @@ description: "ダークファンタジー × 群像劇 × 架空神話 ― 世�
 # jekyll-seo-tag / jekyll-sitemap の元になる設定。
 # url と baseurl は、実際にGitHub Pagesを公開してURLが確定してから必ず埋めてください
 # (ここが空のままだと、sitemap.xmlやOGPのURLが正しく生成されません)。
-url: ""       # 例: "https://ユーザー名.github.io"
+url: "https://mehrdeatin.github.io"
 baseurl: ""   # 例: "" (ユーザー名.github.io リポジトリ) / "/リポジトリ名" (プロジェクトページ)
 lang: ja
 locale: ja_JP
 logo: /assets/images/works/nemophila-reversi/key.jpg  # OGP等のデフォルト画像。用意でき次第パスを差し替えてください
-author: ""            # 任意。個人名やハンドルネームを出したくなければ空のままでOK
+author: "meb!s_"            # 任意。個人名やハンドルネームを出したくなければ空のままでOK
 twitter:
-  username: ""        # 任意。Twitter Card用。使わないなら空のままでOK
+  username: "m_mebis"        # 任意。Twitter Card用。使わないなら空のままでOK
   card: summary_large_image
 social:
-  name: "メイドアイティシュの群像"
+  name: "メイドアイティッシュの群像"
   links: []
 
 plugins:
@@ -38,9 +38,6 @@ collections:
   terms:
     output: true
     permalink: /terms/:slug/
-  chapters:
-    output: true
-    permalink: /works/:path/   # 実際は各ファイルのfront matterで permalink を明示するので、これはフォールバック
   chapters:
     output: true   # 各話の本文ページ。URLは各ファイルの permalink で指定する
 
@@ -67,16 +64,15 @@ defaults:
       layout: "chapter"
   - scope:
       path: ""
-      type: "chapters"
-    values:
-      layout: "chapter"
-  - scope:
-      path: ""
     values:
       layout: "default"
 
-# 画像最適化(GitHub Actions)は assets/images/**/original/ に置いた元画像を
-# ビルド前に自動でリサイズ・WebP化して assets/images/**/optimized/ に出力する想定
+# 画像最適化(GitHub Actions)は assets/images/<works|characters>/originals/ に置いた元画像を
+# ビルド前に自動でリサイズ・WebP化して、1つ上の assets/images/<works|characters>/ 直下に出力する。
+# originals/ は公開しない（下の exclude）。そのため、ページの portrait / key_visual などには
+# originals/ ではなく、出力先（originals の1つ上のフォルダー）のパスを書くこと。
+#   ○ /assets/images/characters/solisia.jpg
+#   × /assets/images/characters/originals/solisia.jpg  （公開されず、画像が表示されない）
 exclude:
   - node_modules
   - scripts
