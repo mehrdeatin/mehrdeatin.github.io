@@ -2,40 +2,29 @@
 layout: default
 ---
 {% assign work = site.works | where: "slug", page.work_slug | first %}
-{% assign work_characters = site.characters | where_exp: "c", "c.works contains page.work_slug" %}
-
-<nav class="max" style="padding-top:26px;font-size:12.5px;color:var(--gray-on-black);">
-  <a href="{{ '/' | relative_url }}">{{ site.title }}</a> /
-  <a href="{{ work.url | relative_url }}">{{ work.title }}</a> /
-  CHARACTERS
-</nav>
-
-<div class="max" style="padding-top:20px;">
-  <div class="section-label" style="color:var(--gray-on-black);">Characters ― {{ work.title }}</div>
-
-  <div class="char-grid">
-    {% for c in work_characters %}
-    <a class="char-card" href="{{ c.url | relative_url }}">
-      {% if c.portrait %}
-      <div class="portrait"><img src="{{ c.portrait | relative_url }}" alt="{{ c.title }}" loading="lazy"></div>
-      {% else %}
-      <div class="portrait"></div>
-      {% endif %}
-      <h3>{{ c.title }}</h3>
-      {% if c.faction %}<span class="faction">{{ c.faction | first }}</span>{% endif %}
-    </a>
-    {% endfor %}
+{% assign list = site.characters | where_exp: "c", "c.works contains page.work_slug" %}
+<div class="screen">
+  <div class="screen-side">
+    <h1>CHARACTER</h1>
+    <p>{{ work.title }}<br><small>{{ list.size }}人</small></p>
+    {% include screen-menu.html work=work %}
+    <a class="screen-exit" href="{{ work.url | relative_url }}">↩ EXIT</a>
   </div>
-
-  {% if work_characters.size == 0 %}
-  <p style="font-size:13px;color:var(--gray-on-black);">
-    まだこの作品に紐づくキャラクターがいません。<code>_characters/*.md</code> の
-    <code>works:</code> に <code>{{ page.work_slug }}</code> を追加すると、自動でここに表示されます。
-  </p>
-  {% endif %}
+  <div class="screen-main">
+    <ol class="panel-strip">
+      {% for c in list %}
+      <li class="char-item">
+        <a class="panel counted" href="{{ c.url | relative_url }}">
+          <span class="panel-art">
+            {% if c.portrait %}<img src="{{ c.portrait | relative_url }}" alt="" loading="lazy">{% endif %}
+            <span class="panel-tap">TAP<br>TO<br>VIEW</span>
+            <span class="panel-num"></span>
+          </span>
+          <span class="panel-label"><small>{{ c.faction | first }}</small><b>{{ c.title }}</b></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    <button class="panel-next" type="button" aria-label="次へ" onclick="this.previousElementSibling.scrollBy({left:this.previousElementSibling.clientWidth*.6,behavior:'smooth'})">›</button>
+  </div>
 </div>
-
-<footer class="site-footer" style="border-color:var(--line-on-black);color:var(--gray-on-black);">
-  <div class="mark" style="color:var(--white);">{{ work.title }}</div>
-  <div><a href="{{ work.url | relative_url }}">← ポータルに戻る</a></div>
-</footer>

@@ -15,6 +15,8 @@
 {% endif %}
 <body{% if body_work_slug != "" %} data-work="{{ body_work_slug }}" style="--accent: {{ body_accent }};"{% endif %}>
 
+{% include site-nav.html %}
+
 {{ content }}
 
 <script>

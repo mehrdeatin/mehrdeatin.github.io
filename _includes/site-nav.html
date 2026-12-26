@@ -1,0 +1,10 @@
+<nav class="site-nav" aria-label="サイト内メニュー">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <ul>
+    <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>TOP</a></li>
+    <li><a href="{{ '/characters/' | relative_url }}"{% if page.url contains "/characters/" %} aria-current="page"{% endif %}>CHARACTER</a></li>
+    <li><a href="{{ '/terms/' | relative_url }}"{% if page.url contains "/terms/" %} aria-current="page"{% endif %}>TERMS</a></li>
+    <li><a href="{{ '/about/' | relative_url }}"{% if page.url contains "/about/" %} aria-current="page"{% endif %}>ABOUT</a></li>
+    <li><a href="{{ '/sitemap/' | relative_url }}"{% if page.url contains "/sitemap/" %} aria-current="page"{% endif %}>SITEMAP</a></li>
+  </ul>
+</nav>

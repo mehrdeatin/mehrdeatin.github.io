@@ -1,24 +1,19 @@
-{% comment %}
-  章の一覧1行分。使い方:
-  {% include chapter-item.html work=work ch=ch %}
-
-  _chapters/ に「同じ work_slug かつ同じ order」のファイルがあれば、タイトルがリンクになる。
-  無ければタイトルの表示だけ(クリック不可)。
-{% endcomment %}
+{% comment %} 章パネル1枚。本文ファイルがある章だけリンクになる。章の front matter に image: を足すと絵が出る {% endcomment %}
 {% assign body_file = site.chapters | where: "work_slug", include.work.slug | where: "order", include.ch.order | first %}
 {% assign body_text = body_file.content | strip %}
 {% assign has_text = false %}
 {% if body_file and body_text != "" and body_text != "ここに文章を入力" %}{% assign has_text = true %}{% endif %}
-<li class="{% if has_text %}readable{% else %}unwritten{% endif %}">
-  <span class="ch-num">{{ include.ch.order }}</span>
-  {% if has_text %}
-    <a class="ch-title" href="{{ body_file.url | relative_url }}">{{ include.ch.title }}</a>
-  {% else %}
-    <span class="ch-title">{{ include.ch.title }}</span>
-  {% endif %}
-  {% if include.ch.status == "in_progress" %}
-    <span class="ch-status wip">執筆中</span>
-  {% elsif include.ch.status != "written" and body_file == nil %}
-    <span class="ch-status">未執筆</span>
-  {% endif %}
+<li>
+  <{% if has_text %}a href="{{ body_file.url | relative_url }}"{% else %}div{% endif %} class="panel{% unless has_text %} locked{% endunless %}">
+    <span class="panel-art">
+      {% if include.ch.image %}<img src="{{ include.ch.image | relative_url }}" alt="" loading="lazy">{% endif %}
+      {% if has_text %}<span class="panel-tap">TAP<br>TO<br>REPLAY</span>{% endif %}
+      <span class="panel-num">{% if include.ch.order < 10 %}0{% endif %}{{ include.ch.order }}</span>
+    </span>
+    <span class="panel-label">
+      <small>{{ include.ch.arc | default: "CHAPTER" }}</small>
+      <b>{{ include.ch.title }}</b>
+      {% if include.ch.status == "in_progress" %}<em>執筆中</em>{% elsif has_text == false %}<em>準備中</em>{% endif %}
+    </span>
+  </{% if has_text %}a{% else %}div{% endif %}>
 </li>

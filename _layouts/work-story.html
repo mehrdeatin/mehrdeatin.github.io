@@ -3,58 +3,17 @@ layout: default
 ---
 {% assign work = site.works | where: "slug", page.work_slug | first %}
 {% assign chapters = work.chapters | sort: "order" %}
-
-<nav class="max" style="padding-top:26px;font-size:12.5px;color:var(--gray-on-black);">
-  <a href="{{ '/' | relative_url }}">{{ site.title }}</a> /
-  <a href="{{ work.url | relative_url }}">{{ work.title }}</a> /
-  STORY
-</nav>
-
-<div class="max" style="padding-top:20px;padding-bottom:80px;max-width:680px;">
-  <div class="section-label" style="color:var(--gray-on-black);">Story ― {{ work.title }}</div>
-
-  {% if work.format == "oneshot" %}
-    {% comment %} 短編1本:章リストではなく単一の作品として見せる。本文ファイルがあれば「読む」リンクが出る {% endcomment %}
-    {% assign ch = chapters | first %}
-    {% assign body_file = site.chapters | where: "work_slug", work.slug | where: "order", ch.order | first %}
-    {% assign body_text = body_file.content | strip %}
-    <div class="oneshot-block">
-      <h2 class="oneshot-title">{{ ch.title }}</h2>
-      {% if work.summary %}<p class="oneshot-summary">{{ work.summary }}</p>{% endif %}
-      {% if body_file and body_text != "" and body_text != "ここに文章を入力" %}
-        <a href="{{ body_file.url | relative_url }}" class="oneshot-read">読む →</a>
-        {% if ch.status == "in_progress" %}<span class="ch-status wip" style="margin-left:14px;">執筆中</span>{% endif %}
-      {% elsif ch.status == "in_progress" %}
-        <span class="ch-status wip">執筆中</span>
-      {% else %}
-        <span class="ch-status">未執筆</span>
-      {% endif %}
-    </div>
-
-  {% else %}
-    {% comment %}
-      長編:章立てリスト。各章に arc: "第一部" を付けると、自動でアーク見出しでグルーピングされる。
-    {% endcomment %}
-    {% assign arcs = chapters | map: "arc" | compact %}
-
-    {% if arcs.size > 0 %}
-      {% assign grouped = chapters | group_by: "arc" %}
-      {% for group in grouped %}
-        <h3 class="arc-heading">{{ group.name | default: "―" }}</h3>
-        <ol class="chapter-list-full">
-          {% for ch in group.items %}{% include chapter-item.html work=work ch=ch %}{% endfor %}
-        </ol>
-      {% endfor %}
-    {% else %}
-      <ol class="chapter-list-full">
-        {% for ch in chapters %}{% include chapter-item.html work=work ch=ch %}{% endfor %}
-      </ol>
-      <p class="chapter-note">全{{ chapters.size }}話</p>
-    {% endif %}
-  {% endif %}
+<div class="screen">
+  <div class="screen-side">
+    <h1>CHAPTER</h1>
+    <p>STORY LINE : {{ work.title }}<br><small>全{{ chapters.size }}話</small></p>
+    {% include screen-menu.html work=work %}
+    <a class="screen-exit" href="{{ work.url | relative_url }}">↩ EXIT</a>
+  </div>
+  <div class="screen-main">
+    <ol class="panel-strip">
+      {% for ch in chapters %}{% include chapter-item.html work=work ch=ch %}{% endfor %}
+    </ol>
+    <button class="panel-next" type="button" aria-label="次へ" onclick="this.previousElementSibling.scrollBy({left:this.previousElementSibling.clientWidth*.6,behavior:'smooth'})">›</button>
+  </div>
 </div>
-
-<footer class="site-footer" style="border-color:var(--line-on-black);color:var(--gray-on-black);">
-  <div class="mark" style="color:var(--white);">{{ work.title }}</div>
-  <div><a href="{{ work.url | relative_url }}">← ポータルに戻る</a></div>
-</footer>

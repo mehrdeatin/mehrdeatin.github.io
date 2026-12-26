@@ -1,0 +1,7 @@
+<ul class="screen-menu">
+  {% for s in include.work.sections %}
+    {% assign u = include.work.url | append: s.target | append: "/" %}
+    {% assign hit = site.html_pages | where: "url", u | first %}
+    {% if hit %}<li><a href="{{ u | relative_url }}"{% if page.url == u %} aria-current="page"{% endif %}>{{ s.label }}</a></li>{% endif %}
+  {% endfor %}
+</ul>

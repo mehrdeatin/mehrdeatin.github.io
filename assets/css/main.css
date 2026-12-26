@@ -23,7 +23,7 @@
      (例: body[data-work] へ style="--accent: #3E7CB1;" を出力) */
   --accent: var(--blue);
 
-  --font-display: "Oswald", sans-serif;
+  --font-display: "Shippori Mincho", serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
   --font-accent: "Shippori Mincho", serif;
 
@@ -399,3 +399,90 @@ body[data-work] .char-card:hover { background: #222; }
 body[data-work] .char-card .portrait { background: linear-gradient(150deg, #2a2a28, #1d1d1b); }
 body[data-work] .char-card h3 { color: var(--white); }
 body[data-work] .char-card .faction { color: var(--accent); }
+/* ---------- 9. 意匠: 明朝・斜めの切り返し・二色の帯(色は元のトークン) ---------- */
+:root { --nav-w: 176px; }
+body { font-family: var(--font-body); }
+h1, h2, h3, .t-work, .site-footer .mark { font-family: var(--font-accent); }
+
+/* 右上の二色帯(飾り) */
+body::after {
+  content: ""; position: fixed; top: 0; right: 0; width: 96px; height: 96px; z-index: 30; pointer-events: none;
+  background: linear-gradient(225deg, transparent 30px, var(--blue) 30px 46px, transparent 46px 50px, var(--red) 50px 60px, transparent 60px);
+}
+
+/* メニュー */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 12px 64px 12px 20px; border-bottom: 1px solid var(--line); }
+.site-nav .brand { font-family: var(--font-accent); font-size: 15px; letter-spacing: .06em; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+.site-nav li a { display: block; padding: 6px 10px; font: 500 12px var(--font-accent); letter-spacing: .08em; border-left: 3px solid transparent; }
+.site-nav li a:hover, .site-nav li a[aria-current] { background: var(--line); border-left-color: var(--blue); }
+body[data-work] .site-nav { border-color: var(--line-on-black); }
+body[data-work] .site-nav li a:hover, body[data-work] .site-nav li a[aria-current] { background: var(--line-on-black); }
+.site-nav a:focus-visible { outline: 2px solid var(--blue); }
+@media (min-width: 1000px) {
+  body { padding-left: var(--nav-w); }
+  .site-nav { position: fixed; inset: 0 auto 0 0; width: var(--nav-w); flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 36px; padding: 36px 16px; border: 0; border-right: 1px solid var(--line); overflow-y: auto; }
+  .site-nav ul { flex-direction: column; }
+  .site-nav li a { padding: 9px 14px; }
+}
+
+/* ヒーロー: 空と斜めの光 */
+.hero { min-height: 82vh; align-items: flex-end; text-align: right; padding-right: 9%;
+  background: linear-gradient(115deg, transparent 0 14%, var(--line-on-black) 14% 16%, transparent 16% 18%, var(--line-on-black) 18% 19%, transparent 19%), var(--black); }
+.hero h1 { font-size: clamp(28px, 5vw, 52px); }
+.hero h1::after { content: ""; display: block; width: 40%; height: 1px; margin: 18px 0 0 auto; background: var(--white); }
+
+/* 見出し */
+.section-label { font-size: 28px; letter-spacing: .04em; text-transform: none; }
+
+/* 斜めに切ったパネル */
+.index-entries { background: none; border: 0; gap: 14px; }
+.index-entry { background: var(--line); padding-inline: 44px; clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+.index-entry:focus-visible { outline-offset: -6px; }
+.portal-key-visual { clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); border: 0; }
+
+/* フッターの帯 */
+.site-footer { border-top: 6px solid transparent; border-image: linear-gradient(90deg, var(--line) 0 76%, var(--blue) 76% 92%, var(--red) 92%) 1; }
+
+@media (max-width: 640px) {
+  body::after { width: 64px; height: 64px; }
+  .hero { min-height: 70vh; padding-right: 24px; }
+  .section-label { font-size: 22px; }
+}
+
+/* ---------- 10. 章・キャラ選択画面(縦パネル) ---------- */
+body:has(.screen) { padding-left: 0; }
+body:has(.screen) .site-nav { display: none; }
+.screen { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; min-height: 100vh; min-height: 100dvh; padding: 36px 0 36px 28px; }
+.screen-side { display: flex; flex-direction: column; align-items: flex-start; }
+.screen-side h1 { font: 500 34px var(--font-accent); letter-spacing: .08em; margin: 0; align-self: stretch; border-bottom: 2px solid; }
+.screen-side p { font-size: 13px; margin: 14px 0 0; }
+.screen-menu, .screen-side .char-toolbar { list-style: none; display: flex; flex-direction: column; gap: 10px; width: 80%; margin: 40px 0; padding: 0; }
+.screen-menu a, .screen-exit, .screen-side .char-toolbar a { display: block; padding: 8px 14px; border: 1px solid currentColor; font: 500 13px var(--font-accent); letter-spacing: .1em; }
+.screen-menu a[aria-current], .screen-menu a:hover { background: var(--accent); }
+.screen-exit { margin-top: auto; width: 80%; }
+.screen-main { position: relative; display: flex; min-width: 0; }
+.panel-strip { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x proximity; list-style: none; margin: 0; padding: 0; counter-reset: panel; }
+.panel-strip li { flex: 0 0 clamp(150px, 15vw, 210px); display: flex; scroll-snap-align: start; margin-right: -1px; }
+.panel { flex: 1; display: flex; flex-direction: column; border: 1px solid currentColor; min-height: 520px; }
+.panel.counted { counter-increment: panel; }
+.panel-art { position: relative; flex: 1; overflow: hidden; background: var(--black); }
+.panel-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.panel-num { position: absolute; left: 10px; bottom: 0; font: 500 clamp(64px, 7vw, 100px)/1 var(--font-accent); text-shadow: 0 0 12px rgba(0,0,0,.6); color: #fff; }
+.panel.counted .panel-num::before { content: counter(panel, decimal-leading-zero); }
+.panel-label { display: flex; flex-direction: column; gap: 4px; height: 118px; padding: 12px 10px; border-top: 1px solid currentColor; }
+.panel-label small, .panel-label em { font-size: 10px; letter-spacing: .12em; font-style: normal; opacity: .75; }
+.panel-label b { font: 600 15px/1.5 var(--font-accent); }
+.panel-tap { position: absolute; z-index: 1; top: 18%; left: 14px; font: 500 13px/1.8 var(--font-accent); letter-spacing: .15em; color: #fff; opacity: 0; }
+.panel-tap::after { content: "⟶"; display: block; font-size: 30px; }
+a.panel:hover .panel-art, a.panel:focus-visible .panel-art { background: var(--accent); }
+a.panel:hover img, a.panel:focus-visible img { opacity: .45; }
+a.panel:hover .panel-tap, a.panel:focus-visible .panel-tap { opacity: 1; }
+.panel.locked .panel-art, .panel.locked .panel-label { opacity: .4; }
+.panel-next { position: absolute; right: 0; top: 45%; width: 36px; height: 64px; background: var(--black); color: var(--white); border: 1px solid var(--line-on-black); font-size: 26px; cursor: pointer; }
+@media (max-width: 760px) {
+  .screen { grid-template-columns: minmax(0, 1fr); padding: 20px 0 20px 16px; gap: 16px; min-height: 0; }
+  .screen-menu, .screen-side .char-toolbar { flex-direction: row; flex-wrap: wrap; width: auto; margin: 16px 0; }
+  .screen-exit { width: auto; }
+  .panel { min-height: 440px; }
+}
