@@ -1,5 +1,7 @@
-<nav class="site-nav" aria-label="サイト内メニュー">
-  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+<details class="menu">
+  <summary aria-label="メニュー"><span></span><span></span><span></span></summary>
+  <div class="menu-veil" onclick="this.parentNode.open=false"></div>
+  <nav class="menu-panel" aria-label="サイト内メニュー">
   <ul>
     <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>TOP</a></li>
     <li><a href="{{ '/characters/' | relative_url }}"{% if page.url contains "/characters/" %} aria-current="page"{% endif %}>CHARACTER</a></li>
@@ -8,4 +10,6 @@
     <li><a href="{{ '/sitemap/' | relative_url }}"{% if page.url contains "/sitemap/" %} aria-current="page"{% endif %}>SITEMAP</a></li>
     {% if site.twitter.username %}<li><a href="https://x.com/{{ site.twitter.username }}" rel="noopener">X</a></li>{% endif %}
   </ul>
-</nav>
+  </nav>
+</details>
+<script>document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelector('.menu').open=false});</script>

@@ -1,6 +1,6 @@
 {% comment %} 章パネル1枚。本文ファイルがある章だけリンクになる。章の front matter に image: を足すと絵が出る {% endcomment %}
 {% assign body_file = site.chapters | where: "work_slug", include.work.slug | where: "order", include.ch.order | first %}
-{% assign body_text = body_file.content | strip %}
+{% assign body_text = body_file.content | strip_html | strip %}
 {% assign has_text = false %}
 {% if body_file and body_text != "" and body_text != "ここに文章を入力" %}{% assign has_text = true %}{% endif %}
 <li>

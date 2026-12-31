@@ -2,9 +2,10 @@
 layout: default
 ---
 
+{% assign hero = site.static_files | where: "path", "/assets/images/hero.jpg" | first %}
 <div class="hero">
-  <span class="glow a"></span>
-  <span class="glow b"></span>
+  {% if hero %}<img class="hero-bg" src="{{ hero.path | relative_url }}" alt="">{% else %}<span class="glow a"></span>
+  <span class="glow b"></span>{% endif %}
   <div class="hero-inner">
     <div class="hero-eyebrow">創作</div>
     <h1>{{ site.title }}</h1>
