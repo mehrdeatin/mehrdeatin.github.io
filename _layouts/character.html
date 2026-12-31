@@ -9,7 +9,8 @@ layout: default
 {% endcomment %}
 {% assign body_text = content | strip %}
 {% assign has_portrait = false %}
-{% if page.portrait and page.portrait != "" %}{% assign has_portrait = true %}{% endif %}
+{% assign img = site.static_files | where: "path", page.portrait | first %}
+{% if img %}{% assign has_portrait = true %}{% endif %}
 
 <nav class="max" style="padding-top:26px;font-size:12.5px;color:var(--gray);">
   <a href="{{ '/' | relative_url }}">{{ site.title }}</a> /

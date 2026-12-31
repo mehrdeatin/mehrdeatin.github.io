@@ -8,19 +8,24 @@ layout: default
   <div class="portal-eyebrow">{{ page.timeline_label }} ・ {{ page.title_en }}</div>
   {% endif %}
 
-  {% if page.key_visual %}
-  <div class="portal-key-visual"><img src="{{ page.key_visual | relative_url }}" alt="{{ page.title }} キービジュアル" loading="eager"></div>
-  {% endif %}
+  {% assign kv = site.static_files | where: "path", page.key_visual | first %}
+  <div class="portal-key-visual">{% if kv %}<img src="{{ page.key_visual | relative_url }}" alt="{{ page.title }} キービジュアル" loading="eager">{% else %}<span class="kv-fallback">{{ page.title }}</span>{% endif %}</div>
 
   <h1>{{ page.title_en | default: page.title }}</h1>
   <div class="jp-title">{{ page.title }}</div>
 
+  {% if page.summary %}<p class="portal-summary">{{ page.summary }}</p>{% endif %}
+
   {% if page.sections %}
   <nav class="portal-nav">
     {% for s in page.sections %}
-    <a href="{{ page.url | relative_url }}{{ s.target }}/">
+    {% assign u = page.url | append: s.target | append: "/" %}
+    {% assign hit = site.html_pages | where: "url", u | first %}
+    {% if hit %}
+    <a href="{{ u | relative_url }}">
       <span class="n">{{ s.number }}</span>{{ s.label }}<span class="jp">{{ s.jp }}</span>
     </a>
+    {% endif %}
     {% endfor %}
   </nav>
   {% endif %}
@@ -28,7 +33,8 @@ layout: default
   <div class="portal-foot">MEHRDEATIN NO GUNZOU — WORLD ARCHIVE</div>
 </div>
 
-{% if content and content != "" %}
+{% assign text = content | strip_html | strip %}
+{% if text != "" and text != "ここに文章を入力" %}
 <div class="band" style="color:#dedad0;">
   {{ content }}
 </div>

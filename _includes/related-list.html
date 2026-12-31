@@ -7,16 +7,11 @@
   slugが見つからなくても静かに無視されるだけなので(=ビルドは落ちない)、
   関連リンクが表示されない時はまずslugのtypoを疑ってください。
 {% endcomment %}
-{% if include.slugs and include.slugs.size > 0 %}
+{% capture links %}{% for slug in include.slugs %}{% assign item = include.collection | where: "slug", slug | first %}{% if item %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+{% assign links = links | strip %}
+{% if links != "" %}
 <div class="related-block">
   <h4>{{ include.label }}</h4>
-  <ul>
-    {% for slug in include.slugs %}
-      {% assign item = include.collection | where: "slug", slug | first %}
-      {% if item %}
-        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-      {% endif %}
-    {% endfor %}
-  </ul>
+  <ul>{{ links }}</ul>
 </div>
 {% endif %}

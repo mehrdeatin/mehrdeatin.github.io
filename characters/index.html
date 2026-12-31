@@ -21,7 +21,7 @@ permalink: /characters/
       <li class="char-item" data-works="{{ c.works | join: ',' }}">
         <a class="panel counted" href="{{ c.url | relative_url }}">
           <span class="panel-art">
-            {% if c.portrait %}<img src="{{ c.portrait | relative_url }}" alt="" loading="lazy">{% endif %}
+            {% include face.html c=c %}
             <span class="panel-tap">TAP<br>TO<br>VIEW</span>
             <span class="panel-num"></span>
           </span>

@@ -486,3 +486,11 @@ a.panel:hover .panel-tap, a.panel:focus-visible .panel-tap { opacity: 1; }
   .screen-exit { width: auto; }
   .panel { min-height: 440px; }
 }
+
+/* ---------- 11. 改良案の反映 ---------- */
+.hero h1 { animation-duration: .6s; animation-delay: 0s; }
+.kv-fallback { display: flex; height: 100%; align-items: center; justify-content: center; font: 600 22px var(--font-accent); border-bottom: 6px solid var(--accent); }
+.portal-summary { font-size: 14px; line-height: 2; }
+.char-hero-visual img { object-fit: contain; }
+.screen-side .char-toolbar a.active { background: var(--line); }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } }

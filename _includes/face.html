@@ -1,0 +1,9 @@
+{% comment %} 一覧の顔アップ。face_position / face_zoom で調整。画像が無ければ characters/missing.png(作者が用意)を全体表示 {% endcomment %}
+{% assign img = site.static_files | where: "path", include.c.portrait | first %}
+{% if img %}
+{% assign pos = include.c.face_position | default: "50% 10%" %}
+<img src="{{ include.c.portrait | relative_url }}" alt="" loading="lazy" style="object-position:{{ pos }};transform-origin:{{ pos }};transform:scale({{ include.c.face_zoom | default: 1.6 }})">
+{% else %}
+{% assign miss = site.static_files | where: "path", "/assets/images/characters/missing.png" | first %}
+{% if miss %}<img src="{{ miss.path | relative_url }}" alt="" style="object-fit:contain">{% endif %}
+{% endif %}

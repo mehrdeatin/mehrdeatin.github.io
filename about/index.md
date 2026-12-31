@@ -5,7 +5,7 @@ permalink: /about/
 ---
 <div class="max" style="padding-top:60px;padding-bottom:80px;max-width:680px;">
 
-# はじめての方へ
+<h1>はじめての方へ</h1>
 
 本創作は架空の神話・宗教・カルト、歴史的な出来事をモチーフとした架空の事件や災害、死などのテーマを含みます。実際の個人・団体とは関係ありません。
 
